@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automata Validator App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-grid"></div>
+    <main class="app-shell">
+      <section class="login-card">
+        <h1>Finite Automa Login Validator</h1>
+
+        <div class="field-group">
+          <label for="username">Username</label>
+          <div class="input-row">
+            <input id="username" type="text" autocomplete="off" maxlength="15" />
+            <button id="validateUsernameBtn" class="secondary-btn">Validate Username</button>
+          </div>
+          <p id="usernameStatus" class="status-text"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="input-row">
+            <input id="password" type="password" maxlength="20" disabled />
+            <button id="validatePasswordBtn" class="secondary-btn" disabled>Validate Password</button>
+          </div>
+          <p id="passwordStatus" class="status-text"></p>
+        </div>
+
+        <div class="actions">
+          <button id="validateBtn" class="primary-btn">Validate</button>
+          <button id="playBtn" class="secondary-btn" disabled>Play</button>
+          <button id="replayBtn" class="secondary-btn" disabled>Replay</button>
+          <button id="playPasswordBtn" class="secondary-btn" disabled>Play Password</button>
+          <button id="replayPasswordBtn" class="secondary-btn" disabled>Replay Password</button>
+          <button id="resetBtn" class="secondary-btn">Reset</button>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="diagram-header">Username DFA (q0..q4 + NA)</div>
+          <div class="symbol-legend">
+            <span><strong>Φ</strong> = ![A-Za-z0-9]</span>
+            <span><strong>Ω</strong> = any input character</span>
+          </div>
+          <svg id="usernameDfa" viewBox="0 0 980 360" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="rgba(0, 240, 255, 0.6)" />
+              </marker>
+            </defs>
+            <path class="edge" id="username-edge-start-to-q0" d="M 28 100 L 86 100" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q0_to_q1" d="M 154 100 L 246 100" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q1_to_q2" d="M 314 100 L 406 100" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q2_to_q3" d="M 474 100 L 566 100" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q3_to_q4" d="M 634 100 L 726 100" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q4_to_q4" d="M 760 66 C 700 8, 820 8, 760 66" marker-end="url(#arrowHead)" />
+
+            <path class="edge" id="username-edge-q0_to_NA" d="M 120 134 C 170 212, 360 250, 491 238" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q1_to_NA" d="M 280 134 C 320 198, 430 232, 503 226" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q2_to_NA" d="M 440 134 C 465 192, 504 215, 520 221" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q3_to_NA" d="M 600 134 C 575 192, 546 216, 537 226" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-q4_to_NA" d="M 760 134 C 708 212, 586 250, 549 238" marker-end="url(#arrowHead)" />
+            <path class="edge" id="username-edge-NA_to_NA" d="M 520 289 C 468 338, 572 338, 520 289" marker-end="url(#arrowHead)" />
+
+            <text class="edge-label" x="200" y="82">[A-Za-z]</text>
+            <text class="edge-label" x="360" y="82">[A-Za-z0-9]</text>
+            <text class="edge-label" x="520" y="82">[A-Za-z0-9]</text>
+            <text class="edge-label" x="680" y="82">[A-Za-z0-9]</text>
+            <text class="edge-label" x="760" y="16">[A-Za-z0-9]</text>
+
+            <text class="edge-label" x="252" y="220">Φ</text>
+            <text class="edge-label" x="390" y="210">Φ</text>
+            <text class="edge-label" x="495" y="205">Φ</text>
+            <text class="edge-label" x="560" y="205">Φ</text>
+            <text class="edge-label" x="650" y="225">Φ</text>
+            <text class="edge-label" x="520" y="350">Ω</text>
+
+            <g class="dfa-state" data-state="q0" data-diagram="username">
+              <circle class="state-circle" cx="120" cy="100" r="34" />
+              <text class="state-text" x="120" y="106">q0</text>
+            </g>
+            <g class="dfa-state" data-state="q1" data-diagram="username">
+              <circle class="state-circle" cx="280" cy="100" r="34" />
+              <text class="state-text" x="280" y="106">q1</text>
+            </g>
+            <g class="dfa-state" data-state="q2" data-diagram="username">
+              <circle class="state-circle" cx="440" cy="100" r="34" />
+              <text class="state-text" x="440" y="106">q2</text>
+            </g>
+            <g class="dfa-state" data-state="q3" data-diagram="username">
+              <circle class="state-circle" cx="600" cy="100" r="34" />
+              <text class="state-text" x="600" y="106">q3</text>
+            </g>
+            <g class="dfa-state final" data-state="q4" data-diagram="username">
+              <circle class="state-circle" cx="760" cy="100" r="34" />
+              <circle class="state-circle-inner" cx="760" cy="100" r="28" />
+              <text class="state-text" x="760" y="106">q4</text>
+            </g>
+            <g class="dfa-state dead" data-state="NA" data-diagram="username">
+              <circle class="state-circle" cx="520" cy="255" r="34" />
+              <text class="state-text" x="520" y="261">NA</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="diagram-header">Password DFA (Σ, [0-9], Ω)</div>
+          <div class="symbol-legend">
+            <span><strong>Σ</strong> = Ω \ [0-9] (all non-digit keyboard characters)</span>
+            <span><strong>Ω</strong> = all keyboard characters</span>
+          </div>
+          <svg id="passwordDfa" viewBox="0 0 1240 380" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="arrowHeadPwd" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="rgba(0, 240, 255, 0.6)" />
+              </marker>
+            </defs>
+
+            <path class="edge" id="password-edge-q0_sigma_q1" d="M 116 100 L 184 100" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q1_sigma_q2" d="M 256 100 L 324 100" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q2_sigma_q3" d="M 396 100 L 464 100" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q3_sigma_q4" d="M 536 100 L 604 100" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q4_sigma_q5" d="M 676 100 L 744 100" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q5_sigma_q5" d="M 780 64 C 720 6, 840 6, 780 64" marker-end="url(#arrowHeadPwd)" />
+
+            <path class="edge" id="password-edge-q0_digit_p1" d="M 105.5 125.5 L 194.5 214.5" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q1_digit_p2" d="M 245.5 125.5 L 334.5 214.5" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q2_digit_p3" d="M 385.5 125.5 L 474.5 214.5" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q3_digit_p4" d="M 525.5 125.5 L 614.5 214.5" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-q4_digit_p5" d="M 665.5 125.5 L 754.5 214.5" marker-end="url(#arrowHeadPwd)" />
+
+            <path class="edge" id="password-edge-p1_omega_p2" d="M 256 240 L 324 240" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-p2_omega_p3" d="M 396 240 L 464 240" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-p3_omega_p4" d="M 536 240 L 604 240" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-p4_omega_p5" d="M 676 240 L 744 240" marker-end="url(#arrowHeadPwd)" />
+
+            <path class="edge" id="password-edge-q5_digit_qF" d="M 816 100 L 1004 100" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-p5_omega_qF" d="M 810 228 C 900 218, 980 170, 1032 128" marker-end="url(#arrowHeadPwd)" />
+            <path class="edge" id="password-edge-qF_omega_qF" d="M 1040 64 C 980 6, 1100 6, 1040 64" marker-end="url(#arrowHeadPwd)" />
+
+            <text class="edge-label" x="150" y="82">Σ</text>
+            <text class="edge-label" x="290" y="82">Σ</text>
+            <text class="edge-label" x="430" y="82">Σ</text>
+            <text class="edge-label" x="570" y="82">Σ</text>
+            <text class="edge-label" x="710" y="82">Σ</text>
+            <text class="edge-label" x="780" y="14">Σ</text>
+
+            <text class="edge-label" x="152" y="160">[0-9]</text>
+            <text class="edge-label" x="292" y="160">[0-9]</text>
+            <text class="edge-label" x="432" y="160">[0-9]</text>
+            <text class="edge-label" x="572" y="160">[0-9]</text>
+            <text class="edge-label" x="712" y="160">[0-9]</text>
+
+            <text class="edge-label" x="290" y="224">Ω</text>
+            <text class="edge-label" x="430" y="224">Ω</text>
+            <text class="edge-label" x="570" y="224">Ω</text>
+            <text class="edge-label" x="710" y="224">Ω</text>
+
+            <text class="edge-label" x="908" y="82">[0-9]</text>
+            <text class="edge-label" x="948" y="218">Ω</text>
+            <text class="edge-label" x="1040" y="14">Ω</text>
+
+            <g class="dfa-state" data-state="q0" data-diagram="password"><circle class="state-circle" cx="80" cy="100" r="36" /><text class="state-text" x="80" y="106">q0</text></g>
+            <g class="dfa-state" data-state="q1" data-diagram="password"><circle class="state-circle" cx="220" cy="100" r="36" /><text class="state-text" x="220" y="106">q1</text></g>
+            <g class="dfa-state" data-state="q2" data-diagram="password"><circle class="state-circle" cx="360" cy="100" r="36" /><text class="state-text" x="360" y="106">q2</text></g>
+            <g class="dfa-state" data-state="q3" data-diagram="password"><circle class="state-circle" cx="500" cy="100" r="36" /><text class="state-text" x="500" y="106">q3</text></g>
+            <g class="dfa-state" data-state="q4" data-diagram="password"><circle class="state-circle" cx="640" cy="100" r="36" /><text class="state-text" x="640" y="106">q4</text></g>
+            <g class="dfa-state" data-state="q5" data-diagram="password"><circle class="state-circle" cx="780" cy="100" r="36" /><text class="state-text" x="780" y="106">q5</text></g>
+
+            <g class="dfa-state" data-state="p1" data-diagram="password"><circle class="state-circle" cx="220" cy="240" r="36" /><text class="state-text" x="220" y="246">p1</text></g>
+            <g class="dfa-state" data-state="p2" data-diagram="password"><circle class="state-circle" cx="360" cy="240" r="36" /><text class="state-text" x="360" y="246">p2</text></g>
+            <g class="dfa-state" data-state="p3" data-diagram="password"><circle class="state-circle" cx="500" cy="240" r="36" /><text class="state-text" x="500" y="246">p3</text></g>
+            <g class="dfa-state" data-state="p4" data-diagram="password"><circle class="state-circle" cx="640" cy="240" r="36" /><text class="state-text" x="640" y="246">p4</text></g>
+            <g class="dfa-state" data-state="p5" data-diagram="password"><circle class="state-circle" cx="780" cy="240" r="36" /><text class="state-text" x="780" y="246">p5</text></g>
+
+            <g class="dfa-state final" data-state="qF" data-diagram="password">
+              <circle class="state-circle" cx="1040" cy="100" r="36" />
+              <circle class="state-circle-inner" cx="1040" cy="100" r="29" />
+              <text class="state-text" x="1040" y="106">qF</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="feedback-area">
+          <div class="feedback-title">Username Transition Output</div>
+          <pre id="feedbackConsole"></pre>
+        </div>
+
+        <div class="feedback-area">
+          <div class="feedback-title">Password Transition Output</div>
+          <pre id="passwordFeedbackConsole"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
